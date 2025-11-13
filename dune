@@ -1,0 +1,5 @@
+(executable
+ (name affichage)
+ (public_name jeu)
+ (libraries lablgtk3)
+ (modules jeu affichage util monstres))

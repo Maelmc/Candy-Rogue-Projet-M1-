@@ -1,0 +1,86 @@
+\documentclass{article}
+
+% This is a comment line in latex
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french,english]{babel}
+
+%% This package is necessary to use \includegraphics.
+\usepackage{graphicx}
+
+%% This package is necessary to define hyperlinks.
+\usepackage{hyperref}
+
+%% These packages are necessary to include code.
+\usepackage{listings}
+\usepackage{minted} % colored
+
+%% This package is needed to enchance mathematical formulas.
+\usepackage{amsmath}
+
+
+% Latex allows you to define your own "commands",
+% better known as "macros" in the Latex world.
+% The following line is an example of such definition.
+\newcommand{\latex}{\LaTeX}
+
+
+% The next lines contain some meta informations about this document.
+
+\title{%
+  Rapport intermédiaire de projet
+}
+
+
+\author{JI Aymeric, MASSET Maël}
+
+
+%% Here we begin giving the actual content o the document.
+\begin{document}
+\maketitle
+
+\selectlanguage{french}
+
+\section{Introduction}
+Le but du projet est de faire un jeu « Match 3 », c’est-à-dire un jeu similaire à Candy Crush par exemple,
+où le but est d’aligner 3 ou plus éléments identiques dans une grille pour les faire disparaître et gagner des points,
+avant qu’ils soient remplacés par d’autres éléments aléatoires. Nous voulons aussi introduire une mécanique de
+« Rogue-like » : on affronte des ennemis en leur infligeant des dégâts grâce aux combinaisons faites. Les ennemis
+sont générés aléatoirement pour chaque partie, après avoir vaincu un ennemi on passe au suivant, et si on perd on recommence depuis le début.
+
+L’objectif principal est la réalisation du « Match 3 ». L’objectif final est d’y ajouter nos mécaniques de « Rogue-like ».
+Le projet est donc un succès partiel si le « Match 3 » est jouable, et un succès complet si les mécaniques « Rogue-like » sont implémentées et fonctionnelles.
+
+\section{Implémentation}
+
+\paragraph{Réalisation :} Le projet est codé en OCaml.
+
+\paragraph{Structure du projet :} Le jeu contient pour l’instant un unique fichier « jeu.ml ».
+
+\paragraph{Données :} La grille de jeu est un tableau d’éléments de type « color » Red, Blue, Yellow, Green et N (N étant utilisé temporairement lors de la gestion des échanges d’éléments, mais ne représentant aucune couleur réelle qui sera affichée). Toutes les autre valeurs sont des entiers : nombre de coups joués, points, vie du jouer et des ennemis, nombre d’ennemis vaincus.
+
+
+\section{Jalons}
+
+Le strict minimum pour faire fonctionner notre « Match 3 » sont les tâches suivantes :
+\begin{enumerate}
+    \item Générer une grille avec 4 types d’éléments dessus 
+    \item Pouvoir échanger un élément avec un élément adjacent
+    \item Faire disparaître des éléments si 3 ou plus sont alignés
+    \item Gagner des points en fonction des éléments alignés
+    \item Afficher le jeu (la grille et les points) dans le terminal ou, de préférence, via une interface graphique
+\end{enumerate}
+
+Pour développer la partie « Rogue-like », il faut aussi développer les tâches suivantes :
+\begin{enumerate}
+    \item Avoir un système d’ennemis à affronter, avec de la vie, et l’ennemi est battu quand il n’a plus de vie
+    \item Faire des dégâts à l’ennemi en fonction des éléments alignés, au lieu de gagner des points
+    \item Avoir un système de vie pour le joueur et d’attaques pour les ennemis, de façon à ce qu’on perde la partie quand notre vie est à 0
+    \item Avoir un système d’interférence pour les ennemis (par exemple, un ennemi pourrait imposer une limite de coups ou mélanger notre plateau)
+    \item Ajouter les éléments relatifs à l’ennemi dans l’affichage
+\end{enumerate}
+    
+Les tâches décrites dans la partie « strict minimum » sont terminées, sauf la gestion des points.
+
+\end{document}
